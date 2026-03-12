@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理系统 - GlobalBoost</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-text">Global</span>
+                    <span class="logo-highlight">Boost</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <span>📊</span> 仪表盘
+                </a>
+                <a href="#ai-article" class="nav-item" data-section="ai-article">
+                    <span>🤖</span> AI文章发布
+                </a>
+                <a href="#articles" class="nav-item" data-section="articles">
+                    <span>📝</span> 文章管理
+                </a>
+                <a href="index.html" class="nav-item">
+                    <span>🔙</span> 返回网站
+                </a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">仪表盘</h1>
+                <div class="user-info">
+                    <span class="user-name">管理员</span>
+                </div>
+            </header>
+
+            <section id="dashboard-section" class="content-section active">
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-info">
+                            <h3>文章总数</h3>
+                            <p class="stat-number" id="total-articles">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👁️</div>
+                        <div class="stat-info">
+                            <h3>今日访问</h3>
+                            <p class="stat-number">3,456</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="quick-actions">
+                    <h2 class="section-title">快捷操作</h2>
+                    <button class="action-btn" onclick="showSection('ai-article')">🤖 AI生成文章</button>
+                </div>
+            </section>
+
+            <section id="ai-article-section" class="content-section">
+                <div class="ai-publish-container">
+                    <h2 class="section-title">AI文章生成</h2>
+                    <div class="ai-form">
+                        <div class="form-group">
+                            <label>文章主题</label>
+                            <input type="text" id="ai-topic" placeholder="文章主题">
+                        </div>
+                        <div class="form-group">
+                            <label>类别</label>
+                            <select id="ai-category">
+                                <option value="marketing">海外营销</option>
+                                <option value="kol">KOL营销</option>
+                                <option value="seo">SEO优化</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn-primary" onclick="generateArticle()">🤖 开始生成</button>
+                        </div>
+                    </div>
+                    <div id="ai-preview" class="ai-preview" style="display: none;">
+                        <div class="preview-content" id="preview-content"></div>
+                        <button class="btn-primary" onclick="publishArticle()">✅ 发布文章</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="articles-section" class="content-section">
+                <h2 class="section-title">文章管理</h2>
+                <div class="articles-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>标题</th>
+                                <th>类别</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="articles-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>
